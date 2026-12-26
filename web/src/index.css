@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Tokens ----------
+   Neutral base; colour is reserved for the three swipe actions. */
+:root {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface-2: #f7f6f3;
+  --ink: #16161a;
+  --ink-2: #5d5d68;
+  --ink-3: #91919c;
+  --line: rgb(22 22 26 / 0.09);
+  --line-strong: rgb(22 22 26 / 0.16);
+
+  --archive: #0f8f58;
+  --read: #2a6de6;
+  --star: #c97f00;
+
+  --shadow-card: 0 1px 2px rgb(22 22 26 / 0.05), 0 18px 40px -16px rgb(22 22 26 / 0.22);
+  --shadow-pop: 0 2px 6px rgb(22 22 26 / 0.06), 0 16px 40px -12px rgb(22 22 26 / 0.25);
+
+  --avatar-bg-l: 90%;
+  --avatar-bg-s: 55%;
+  --avatar-fg-l: 30%;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0e0e10;
+  --surface: #1a1a1e;
+  --surface-2: #222227;
+  --ink: #f3f3f4;
+  --ink-2: #a9a9b3;
+  --ink-3: #74747f;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.17);
+
+  --archive: #35c886;
+  --read: #73a5ff;
+  --star: #f3b53f;
+
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 24px 48px -20px rgb(0 0 0 / 0.8);
+  --shadow-pop: 0 0 0 1px rgb(255 255 255 / 0.05), 0 20px 48px -12px rgb(0 0 0 / 0.85);
+
+  --avatar-bg-l: 24%;
+  --avatar-bg-s: 32%;
+  --avatar-fg-l: 82%;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-archive: var(--archive);
+  --color-read: var(--read);
+  --color-star: var(--star);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* The page itself never scrolls: stop pull-to-refresh fighting the swipe. */
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+@utility avatar-tint {
+  background: hsl(var(--h) var(--avatar-bg-s) var(--avatar-bg-l));
+  color: hsl(var(--h) 45% var(--avatar-fg-l));
+}
+
+/* Fade the bottom of the card preview instead of cutting a line in half. */
+@utility fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3.5rem), transparent);
+}
+
+@utility pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}

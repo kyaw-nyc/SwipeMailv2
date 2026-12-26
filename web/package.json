@@ -1,0 +1,37 @@
+{
+  "name": "swipemail-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && npm run build:api",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "api": "node --env-file=../.env --watch server/dev.ts",
+    "test": "node --test \"server/**/*.test.ts\"",
+    "api:mock": "API_PORT=8788 APP_BASE_URL=http://localhost:5174 node --watch server/mock.ts",
+    "dev:mock": "WEB_PORT=5174 API_TARGET=http://localhost:8788 vite --bypass-lock",
+    "build:api": "vite build --ssr server/vercel.ts --outDir server-dist"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@hono/node-server": "^2.2.0",
+    "dompurify": "^3.5.2",
+    "hono": "^5.0.6",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
